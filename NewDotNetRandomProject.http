@@ -1,0 +1,167 @@
+@baseUrl = https://localhost:7174
+@token = paste-token-here
+
+GET {{baseUrl}}/health
+Accept: application/json
+
+###
+
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "admin",
+  "password": "admin@123"
+}
+
+###
+
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "teacher.cse",
+  "password": "teacher@123"
+}
+
+###
+
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "student.first",
+  "password": "student@123"
+}
+
+###
+
+GET {{baseUrl}}/api/subjects?academicYear=1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{baseUrl}}/api/students?department=CSE&currentYear=1&isActive=true
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{baseUrl}}/api/students/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "fullName": "Rahul Sharma",
+  "email": "rahul.sharma@example.com",
+  "phoneNumber": "9876543210",
+  "department": "CSE",
+  "currentYear": 1,
+  "rollNumber": "CSE-2026-001",
+  "admissionNumber": "ADM-2026-001",
+  "userName": "rahul.sharma",
+  "password": "student@123"
+}
+
+###
+
+PUT {{baseUrl}}/api/students/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "fullName": "Arjun Reddy",
+  "email": "arjun.reddy@example.com",
+  "phoneNumber": "9876543210",
+  "department": "CSE",
+  "currentYear": 1,
+  "dateOfBirth": "2008-04-12T00:00:00",
+  "gender": "Male",
+  "address": "Hyderabad",
+  "guardianName": "Ramesh Reddy",
+  "guardianPhone": "9000000001",
+  "admissionDate": "2026-06-01T00:00:00",
+  "isActive": true
+}
+
+###
+
+GET {{baseUrl}}/api/departments
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+POST {{baseUrl}}/api/departments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "departmentCode": "AI",
+  "departmentName": "Artificial Intelligence",
+  "isActive": true
+}
+
+###
+
+GET {{baseUrl}}/api/fees/students/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{baseUrl}}/api/fees/summary
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+POST {{baseUrl}}/api/fees/payments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "studentId": 1,
+  "amount": 5000,
+  "paymentMode": "UPI",
+  "referenceNumber": "UPI-DEMO-001",
+  "remarks": "First installment"
+}
+
+###
+
+PUT {{baseUrl}}/api/marks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "studentId": 1,
+  "subjectId": 1,
+  "internalMarks": 42,
+  "externalMarks": 45
+}
+
+###
+
+GET {{baseUrl}}/api/students/1/marks
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{baseUrl}}/api/students/me/marks
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{baseUrl}}/api/fees/me
+Accept: application/json
+Authorization: Bearer {{token}}
